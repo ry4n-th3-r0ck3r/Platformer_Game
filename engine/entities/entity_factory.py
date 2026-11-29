@@ -1,4 +1,6 @@
 from engine.entities.entity import Entity
+from engine.entities.collectible import Collectible
+from engine.entities.hazard import Hazard
 
 
 class EntityFactory:
@@ -45,5 +47,32 @@ EntityFactory.register(
         height=data["height"],
         color=tuple(data["color"]),
         solid=data["solid"]
+    )
+)
+
+# Register collectible entities
+EntityFactory.register(
+    "collectible",
+    lambda data: Collectible(
+        x=data["x"],
+        y=data["y"],
+        width=data["width"],
+        height=data["height"],
+        color=tuple(data["color"]),
+        value=data.get("value", 1)
+    )
+)
+
+
+# Register hazard entities
+EntityFactory.register(
+    "hazard",
+    lambda data: Hazard(
+        x=data["x"],
+        y=data["y"],
+        width=data["width"],
+        height=data["height"],
+        color=tuple(data["color"]),
+        damage=data.get("damage", 1)
     )
 )

@@ -91,6 +91,26 @@
       "height": 20,
       "color": [0, 180, 0],
       "solid": true
+    },
+
+    {
+    "type": "collectible",
+    "x": 300,
+    "y": 350,
+    "width": 20,
+    "height": 20,
+    "color": [255, 215, 0],
+    "value": 10
+    },
+
+    {
+    "type": "hazard",
+    "x": 600,
+    "y": 530,
+    "width": 100,
+    "height": 20,
+    "color": [255, 0, 0],
+    "damage": 25
     }
   ]
 }

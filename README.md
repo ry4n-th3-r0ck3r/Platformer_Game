@@ -136,7 +136,7 @@ Separate level data from engine functionality.
 
 Sprint 8: Sprite and Animation Support
 
-Status: In Progress
+Status: Complete
 
 Load external image assets.
 
@@ -150,7 +150,7 @@ Maintain separation between rendering and game logic.
 
 Sprint 9: Entity Management
 
-Status: Planned
+Status: In Progress
 
 Expand the entity system.
 

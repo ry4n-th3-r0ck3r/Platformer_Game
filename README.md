@@ -205,9 +205,9 @@ python main.py
 
 ## Development Status
 
-**Current Version:** 0.7.0
+**Current Version:** 0.9.0
 
-**Current Sprint:** Sprint 8 — Sprite and Animation Support
+**Current Sprint:** Sprint 9: Entity Management
 This project is under active development. Features and architecture may change as development progresses.
 
 ## Development Philosophy

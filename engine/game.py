@@ -8,6 +8,7 @@ from engine.camera import Camera
 from pathlib import Path
 from engine.levels.level_loader import LevelLoader
 from engine.levels.level_manager import LevelManager
+from engine.interactions.interaction_handler import InteractionHandler
 
 
 class Game:
@@ -142,6 +143,12 @@ class Game:
 
         # Update player physics and resolve collisions
         CollisionSystem.move(self.player, solids, dt)
+
+        # Check gameplay interactions after movement
+        InteractionHandler.handle(
+            self.player,
+            self.level.entities
+        )
 
         # Update camera position
         self.camera.follow(self.player)

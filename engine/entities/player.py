@@ -18,7 +18,14 @@ class Player(Entity):
         # Player state
         self.grounded = False
 
+        # Player score (Uses player as default. Can be modified if needed.)
+        self.score = 0
+
     def jump(self):
         if self.grounded:
             self.velocity_y = self.jump_strength
             self.grounded = False
+
+    def add_score(self, points):
+        self.score += points
+        print(f"Score: {self.score}")

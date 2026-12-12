@@ -16,15 +16,33 @@ class InteractionHandler:
         for entity in overlapping:
 
             if isinstance(entity, Collectible):
-                InteractionHandler.handle_collectible(entity)
+                InteractionHandler.handle_collectible(player, entity)
 
             elif isinstance(entity, Hazard):
                 InteractionHandler.handle_hazard(entity)
 
+        # Remove collected objects from the supplied list
+        entities[:] = [
+            entity for entity in entities
+            if not (
+                isinstance(entity, Collectible)
+                and entity.collected
+            )
+        ]
+
     @staticmethod
-    def handle_collectible(collectible):
-        print(f"Player touching collectible worth {collectible.value}")
+    def handle_collectible(player, collectible):
+
+        if collectible.collected:
+            return
+
+        collectible.collected = True
+
+        player.add_score(collectible.value)
+
+        print(f"Collected item worth {collectible.value} points!")
 
     @staticmethod
     def handle_hazard(hazard):
+
         print(f"Player touching hazard dealing {hazard.damage} damage")

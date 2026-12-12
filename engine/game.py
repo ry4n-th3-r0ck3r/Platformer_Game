@@ -150,6 +150,9 @@ class Game:
             self.level.entities
         )
 
+        # Synchronize active render entities
+        self.entities = [self.player] + self.level.entities
+
         # Update camera position
         self.camera.follow(self.player)
 

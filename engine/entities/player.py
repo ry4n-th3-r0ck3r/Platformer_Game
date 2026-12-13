@@ -18,13 +18,18 @@ class Player(Entity):
         # Player state
         self.grounded = False
 
-        # Player score (Uses player as default. Can be modified if needed.)
+        # The following uses player as default. They can be modified if needed.
+        # Player score
         self.score = 0
 
         # Health system
         self.max_health = 100
         self.health = self.max_health
         self.alive = True
+
+        # Damage cooldown
+        self.damage_cooldown = 1.0
+        self.damage_timer = 0.0
 
     def jump(self):
         if self.grounded:
@@ -37,41 +42,40 @@ class Player(Entity):
 
     def take_damage(self, amount):
 
-        if not self.alive:
+        # Ignore damage if dead or temporarily invulnerable
+        if not self.alive or self.damage_timer > 0:
             return
 
+        # Ignore invalid damage
         if amount <= 0:
             return
 
+        # Apply damage
         self.health = max(0, self.health - amount)
 
         print(f"Player took {amount} damage!")
         print(f"Health: {self.health}/{self.max_health}")
 
+        # Start damage cooldown
+        self.damage_timer = self.damage_cooldown
+
+        # Check for death
         if self.health == 0:
             self.alive = False
             print("Player has died!")
 
-    def heal(self, amount):
+    def reset_health(self):
 
-        if not self.alive:
-            return
+        self.health = self.max_health
+        self.alive = True
+        self.damage_timer = 0.0
 
-        if amount <= 0:
-            return
+        print("Player health restored!")
 
-        self.health = min(
-            self.max_health,
-            self.health + amount
-        )
+    def update_damage_cooldown(self, dt):
 
-        print(f"Player healed by {amount}!")
-        print(f"Health: {self.health}/{self.max_health}")
-
-        def reset_health(self):
-
-            self.health = self.max_health
-            self.alive = True
-
-            print("Player health restored!")
-
+        if self.damage_timer > 0:
+            self.damage_timer = max(
+                0.0,
+                self.damage_timer - dt
+            )

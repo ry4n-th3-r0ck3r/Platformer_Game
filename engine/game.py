@@ -133,32 +133,28 @@ class Game:
 
     def update(self, dt):
 
-        # Process horizontal input
         direction = self.input_handler.get_horizontal_input()
 
         self.player.velocity_x = direction * self.player.speed
 
-        # Retrieve solid objects from the current level
+        # Update physical movement
         solids = self.level.get_solids()
 
-        # Update player physics and resolve collisions
         CollisionSystem.move(self.player, solids, dt)
 
-        # Check gameplay interactions after movement
+        # Update damage cooldown
+        self.player.update_damage_cooldown(dt)
+
+        # Process gameplay interactions
         InteractionHandler.handle(
             self.player,
             self.level.entities
         )
 
-        # Synchronize active render entities
+        # Synchronize active entities
         self.entities = [self.player] + self.level.entities
 
-        # Update camera position
-        self.camera.follow(self.player)
-
-        CollisionSystem.move(self.player, solids, dt)
-
-        # Follow the player after updating their position
+        # Update camera
         self.camera.follow(self.player)
 
     def render(self):

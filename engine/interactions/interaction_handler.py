@@ -19,7 +19,8 @@ class InteractionHandler:
                 InteractionHandler.handle_collectible(player, entity)
 
             elif isinstance(entity, Hazard):
-                InteractionHandler.handle_hazard(entity)
+
+                InteractionHandler.handle_hazard(player, entity)
 
         # Remove collected objects from the supplied list
         entities[:] = [
@@ -43,6 +44,6 @@ class InteractionHandler:
         print(f"Collected item worth {collectible.value} points!")
 
     @staticmethod
-    def handle_hazard(hazard):
+    def handle_hazard(player, hazard):
 
-        print(f"Player touching hazard dealing {hazard.damage} damage")
+        player.take_damage(hazard.damage)

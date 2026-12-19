@@ -150,7 +150,7 @@ Maintain separation between rendering and game logic.
 
 Sprint 9: Entity Management
 
-Status: In Progress
+Status: Complete
 
 Expand the entity system.
 
@@ -164,7 +164,7 @@ Support entity creation and removal during gameplay.
 
 Sprint 10: Engine Extensibility
 
-Status: Planned
+Status: In Progress
 
 Evaluate the existing architecture.
 
@@ -207,7 +207,7 @@ python main.py
 
 **Current Version:** 0.9.0
 
-**Current Sprint:** Sprint 9: Entity Management
+**Current Sprint:** Sprint 10: Engine Extensibility
 This project is under active development. Features and architecture may change as development progresses.
 
 ## Development Philosophy

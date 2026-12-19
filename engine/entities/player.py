@@ -72,6 +72,21 @@ class Player(Entity):
 
         print("Player health restored!")
 
+    def heal(self, amount):
+
+        # Cannot heal if dead or amount is invalid
+        if not self.alive or amount <= 0:
+            return
+
+        # Restore health without exceeding maximum
+        self.health = min(
+            self.max_health,
+            self.health + amount
+        )
+
+        print(f"Player healed by {amount}!")
+        print(f"Health: {self.health}/{self.max_health}")
+
     def update_damage_cooldown(self, dt):
 
         if self.damage_timer > 0:
